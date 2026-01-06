@@ -1,0 +1,14 @@
+import re
+
+n = int(input())
+
+for _ in range(n):
+    line = input()
+    
+    # replace && with and (only if spaces on both sides)
+    line = re.sub(r'(?<= )&&(?= )', 'and', line)
+    
+    # replace || with or (only if spaces on both sides)
+    line = re.sub(r'(?<= )\|\|(?= )', 'or', line)
+    
+    print(line)
